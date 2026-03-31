@@ -293,6 +293,33 @@ class TestEnUs:
             assert pattern_is_found
 
 
+class TestEnNz:
+    """Test En_NZ phone provider methods"""
+
+    def test_msisdn(self, faker, num_samples):
+        pattern: Pattern = re.compile(r"64[\d{8}|\d{9}]")
+        for _ in range(num_samples):
+            msisdn = faker.msisdn()
+            assert pattern.fullmatch(msisdn)
+
+    def test_basic_phone_number(self, faker, num_samples):
+        pattern_no_whitespaces: Pattern = re.compile(
+            r"\d{9}",
+        )
+        pattern_dashes: Pattern = re.compile(r"\d{3}-\d{3}-\d{4}")
+        pattern_parens: Pattern = re.compile(r"\(\d{3}\)\d{3}-\d{4}")
+        patterns = [pattern_no_whitespaces, pattern_dashes, pattern_parens]
+        for _ in range(num_samples):
+            phone_number = faker.basic_phone_number()
+
+            pattern_is_found = False
+            for pattern in patterns:
+                if re.match(pattern, phone_number):
+                    pattern_is_found = True
+                    break
+            assert pattern_is_found
+
+
 class TestEsCo:
     """Test es_CO phone number provider methods"""
 

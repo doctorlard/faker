@@ -5,6 +5,16 @@ from .. import Provider as PersonProvider
 
 
 class Provider(PersonProvider):
+    """
+    Real IRD numbers in New Zealand are 8 or 9 digits, in the range 010-000-000
+    through 150-000-000 where the ninth is a weighted remainder check digit. This
+    function generates IRD numbers > 900-000-000 and does not implement a check
+    digit.
+    """
+    def invalid_ird_number(self) -> str:
+        base = self.random_int(min=900000000, max=999999999)
+        return str(base)
+
     formats = (
         "{{first_name_male}} {{last_name}}",
         "{{first_name_male}} {{last_name}}",
